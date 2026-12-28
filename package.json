@@ -1,0 +1,17 @@
+{
+  "dependencies": {
+    "@fontsource/barlow": "^6.0.0",
+    "@fontsource/barlow-condensed": "^6.0.0",
+    "@fontsource/cinzel": "^6.0.0",
+    "esbuild": "^0.28.2",
+    "three": "^0.171.0"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node test.mjs"
+  },
+  "name": "windhorse",
+  "version": "2.0.0",
+  "private": true
+}

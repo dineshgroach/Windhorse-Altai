@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset=utf-8><title>Windhorse • Storm over the Altai</title><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><style>__CSS__</style></head>
+<body>
+<svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="wind" viewBox="0 0 130 64">
+<path fill="currentColor" stroke="none" fill-rule="evenodd" d="M46 60Q60 46 57 32L67 29L58 27L45 29L15 24L47 23L27 17L53 19L45 13L65 16L58 8L76 14L82 2L85 16L92 8L90 21L106 35L102 43L96 45L83 36L74 35L77 31L69 33Q67 51 46 60ZM86 23L90 27L84 25Z M54 33Q44 39 23 34L44 33L36 30ZM55 36Q46 46 28 46L43 41L37 40ZM55 44Q51 52 34 56L42 50ZM69 42Q77 49 92 50L72 51L57 56Z"/>
+</symbol>
+<symbol id="speaker" viewBox="0 0 24 24"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z M15 8q4 4 0 8M18 4q8 8 0 16"/></symbol>
+<symbol id="muted" viewBox="0 0 24 24"><path d="M11 4 5.5 9H2v6h3.5l5.5 5z M16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 4v16m8-16v16"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><path d="m9 3 1-2h4l1 3 3 1 2-.5 2 4-2 2v3l2 2-2 4-3-1-2 2-1 2h-4l-1-3-3-1-2 1-2-4 2-2v-3l-2-2 2-4 3 1Z"/><circle cx="12" cy="12" r="3.5"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q6-1.5 10 1 4-2.5 10-1V5q-5-2-10 1v14"/></symbol>
+<symbol id="horse" viewBox="0 0 24 24"><path d="M3 21q0-11 10-15l1-4 3 5 5 7-3 3-5-3-2 7Zm1-8 1-6 6-4m5 7h1"/></symbol>
+<symbol id="sword" viewBox="0 0 24 24"><path d="M3 21l5-5m-4-3 7 7m-5-6Q20 7 21 2c-1 8-4 11-11 16Z"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2q4 3 9 3-1 13-9 17Q3 16 3 5q5 0 9-3Z M12 6v12"/></symbol>
+<symbol id="arrow" viewBox="0 0 44 20"><path d="M1 10h39M30 3l11 7-11 7M7 6l5 4-5 4m6-8 5 4-5 4"/></symbol>
+<symbol id="marker" viewBox="0 0 30 30"><path d="M15 2 28 15 15 28 2 15Z"/><path fill="currentColor" d="m15 9 6 6-6 6-6-6z"/></symbol>
+</defs></svg>
+<canvas id="game"></canvas><div id="shade"></div><div id="impact"></div>
+<div id="menu">
+ <div id="art"></div>
+ <div id="hero">
+ <div class="crest"><i></i><svg><use href="#wind"/></svg><i></i></div>
+ <h1>Windhorse</h1>
+ <div class="strap">Storm over the Altai</div>
+ <div class="menuActions">
+ <div id="difficulty" role="group" aria-label="Bot difficulty">
+ <span>Difficulty</span>
+ <button data-level="low" title="Slower reactions, longer windups">Low</button><button data-level="medium" title="Timed blocks and flanking">Medium</button><button data-level="high" title="Predictive attacks and counterattacks">High</button>
+ </div>
+ <button class="primary" id="play">Full race <svg class="arrow"><use href="#arrow"/></svg></button>
+ <button id="forest" class="secondary">Forest start <small>2.33 km</small></button>
+ <button id="sections" class="link"><svg viewBox="0 0 24 24"><path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15m6 3V6"/></svg>Choose section</button>
+ <div class="secondaryLinks"><button id="riders" class="link"><svg><use href="#horse"/></svg>Riders</button><button id="how" class="link"><svg><use href="#book"/></svg>How to ride</button>
+ <button id="prefs" class="link"><svg><use href="#gear"/></svg>Settings</button></div>
+ </div>
+ </div>
+ <section class="musicCredit" aria-label="Music credit"><div>Intro &amp; outro music</div><span>Chinggis khaanii Magtaal</span> <b>—</b> Batzorig Vaanchig</section>
+ <div class="foot"><span>3.6 km</span><b>◆</b><span>6 riders</span><b>◆</b><span>Single player</span></div>
+</div>
+<div id="hud" hidden>
+ <div id="top">
+ <div class="pos"><span id="place">6</span><span id="of"> / 6</span><small>Position</small></div>
+ <div id="course"><div class="info"><span id="zone">The encampment</span><span id="meters">3,600 m</span></div>
+ <div id="axis"><div id="filled"></div><i style="left:12.2%"></i><i style="left:31.9%"></i><i style="left:56.6%"></i><i style="left:73.1%"></i><i style="left:100%"></i><i></i><i></i><i></i><i></i><b id="pin"></b></div>
+ <div id="clock">0:00.00</div></div>
+ </div>
+ <div id="markers"></div>
+ <div class="bottom" id="power"><div class="speed"><svg><use href="#horse"/></svg> <span id="speed">0</span><small>km/h</small></div>
+ <div class="bar"><div id="energy"></div></div><div class="caption"><span id="stam">Stamina</span><span>Shift</span></div>
+<div class="bar"><div id="health"></div></div><div class="caption"><span>Health</span><span id="life">100</span></div></div>
+ <div class="bottom" id="fight"><div id="spear"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 29 20 12m-3 0 4-7 9-3-3 9-7 4zM20 12l10-10M10 18l4 4m-6-2 4 4m-6-2 4 4"/></svg><span id="spearLabel">F · Spear  1</span></div><div id="slash"><svg><use href="#sword"/></svg><span id="cutLabel">J · Strike</span></div><div id="block"><svg><use href="#shield"/></svg><span>K · Guard</span></div><div id="kick"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="m4 7 11-3 3 12 9 3q3 1 2 5l-18 4-2-6 1-3zM11 25l18-4M7 11l9-2M9 16l8-2M3 20l3-1M1 24l5-1"/></svg><span id="kickLabel">L · Kick 35</span></div></div>
+ <div id="tip"></div><div id="note"></div><div id="count"></div><div id="warn"></div>
+</div>
+ <div id="reticle" hidden aria-hidden="true"><svg viewBox="0 0 60 60"><path d="M30 3v12m0 30v12M3 30h12m30 0h12"/><circle cx="30" cy="30" r="17" stroke-dasharray="18 8.704" transform="rotate(14 30 30)"/><circle cx="30" cy="30" r="1.6" fill="currentColor" /></svg></div>
+<section id="riderView" hidden aria-label="Riders">
+  <button id="leaveModels" class="link"><svg><use href="#arrow"/></svg>Menu</button>
+  <div id="identity" aria-live="polite">
+    <div class="eyebrow"><span id="riderIndex"></span> <i></i> Riders</div>
+    <h2 id="riderName"></h2>
+    <div id="coat"><svg><use href="#horse"/></svg><span id="riderCoat"></span></div>
+  </div>
+  <div class="browse">
+    <button id="prevModel" aria-label="Previous rider"><svg><use href="#arrow"/></svg></button>
+    <button class="link" id="runModel">Gallop</button><i></i>
+    <button class="link" id="zoomModel">Close up</button>
+    <button id="nextModel" aria-label="Next rider"><svg><use href="#arrow"/></svg></button>
+  </div>
+  <div class="dragTip">Drag to rotate &nbsp; · &nbsp; Scroll to zoom</div>
+</section>
+<div id="tools"><button class="icon" id="sound" title="Toggle audio (M)" aria-label="Toggle audio"><svg><use href="#speaker"/></svg></button><button class="icon" id="fullscreen" title="Fullscreen" aria-label="Fullscreen"><svg><use href="#full"/></svg></button><button class="icon" id="pauseButton" aria-label="Pause" title="Pause (Escape)" hidden><svg><use href="#pause"/></svg></button></div>
+<div id="overlay" hidden><div id="sheet" role="dialog" aria-modal="true"></div></div>
+<div id="init" hidden><div class="crest"><i></i><svg><use href="#wind"/></svg><i></i></div><span id="initText">Saddling the horses…</span><section class="musicCredit" aria-label="Music credit"><div>Intro &amp; outro music</div><span>Chinggis khaanii Magtaal</span> <b>—</b> Batzorig Vaanchig</section></div>
+<script>__JS__</script></body></html>
